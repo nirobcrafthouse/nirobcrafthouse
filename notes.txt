@@ -1,342 +1,1185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Header for Blogger</title>
+    <title>Tasrif AI - উন্নত বাংলা AI সহযোগী</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <style>
-        /* Reset and Base Styles */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', 'Hind Siliguri', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #6d28d9;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --dark-bg: #0f172a;
+            --darker-bg: #0a0f1c;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --ai-message-bg: #334155;
+            --user-message-bg: #7c3aed;
+            --border-color: #475569;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            --glow: 0 0 20px rgba(109, 40, 217, 0.3);
         }
         
         body {
-            background-color: #f8f9fa;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        /* Header Styles */
-        .portfolio-header {
-            background: #fff;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 0 20px;
-        }
-        
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            height: 80px;
+            padding: 20px;
         }
         
-        /* Logo Styles */
-        .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-        
-        .logo-icon {
-            font-size: 28px;
-            color: #4a6cf7;
-            margin-right: 10px;
-        }
-        
-        .logo-text {
-            font-size: 24px;
-            font-weight: 700;
-            color: #222;
-        }
-        
-        .logo-text span {
-            color: #4a6cf7;
-        }
-        
-        /* Navigation Styles */
-        .main-nav ul {
-            display: flex;
-            list-style: none;
-        }
-        
-        .main-nav ul li {
-            margin-left: 25px;
-        }
-        
-        .main-nav ul li a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            font-size: 16px;
-            transition: color 0.3s ease;
-            position: relative;
-            padding: 5px 0;
-        }
-        
-        .main-nav ul li a:hover {
-            color: #4a6cf7;
-        }
-        
-        .main-nav ul li a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 0;
-            background-color: #4a6cf7;
-            transition: width 0.3s ease;
-        }
-        
-        .main-nav ul li a:hover::after {
+        .chat-container {
             width: 100%;
-        }
-        
-        /* Social Icons */
-        .social-icons {
+            max-width: 1000px;
+            height: 85vh;
+            background-color: var(--dark-bg);
+            border-radius: 24px;
+            box-shadow: var(--shadow), var(--glow);
             display: flex;
-            gap: 12px;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
         }
         
-        .social-icons a {
+        /* Header */
+        .chat-header {
+            background: linear-gradient(90deg, var(--primary-color) 0%, #4f46e5 100%);
+            color: white;
+            padding: 22px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background-color: #f1f3f6;
-            color: #555;
-            text-decoration: none;
-            transition: all 0.3s ease;
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
         
-        .social-icons a:hover {
-            background-color: #4a6cf7;
-            color: white;
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+            color: #e0e7ff;
+        }
+        
+        .status-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            background-color: #10b981;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .status-indicator::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #10b981;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        
+        .ai-info {
+            font-size: 13px;
+            color: #c7d2fe;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            background-color: var(--darker-bg);
+            position: relative;
+        }
+        
+        .chat-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23212d45' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        /* Custom Scrollbar */
+        .chat-area::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .chat-area::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 10px;
+        }
+        
+        .chat-area::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .chat-area::-webkit-scrollbar-thumb:hover {
+            background: #5b21b6;
+        }
+        
+        /* Message Styling */
+        .message {
+            max-width: 80%;
+            padding: 18px;
+            border-radius: 20px;
+            line-height: 1.6;
+            position: relative;
+            word-wrap: break-word;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.3s ease-out;
+            transition: transform 0.2s;
+        }
+        
+        .message:hover {
             transform: translateY(-2px);
         }
         
-        /* Mobile Menu Toggle */
-        .mobile-toggle {
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .ai-message {
+            align-self: flex-start;
+            background-color: var(--ai-message-bg);
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            color: var(--text-primary);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--user-message-bg) 0%, #5b21b6 100%);
+            border-top-right-radius: 8px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            color: white;
+            border-right: 4px solid var(--accent-color);
+        }
+        
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .ai-message .message-header {
+            color: var(--secondary-color);
+        }
+        
+        .user-message .message-header {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .message-header i {
+            font-size: 16px;
+        }
+        
+        .message-time {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-left: auto;
+        }
+        
+        /* Typing Indicator */
+        .typing-indicator {
             display: none;
-            cursor: pointer;
-            font-size: 24px;
-            color: #333;
+            align-self: flex-start;
+            background-color: var(--ai-message-bg);
+            padding: 15px 20px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            max-width: 120px;
         }
         
-        /* Demo Content */
-        .demo-content {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
+        .typing-dots {
+            display: flex;
+            gap: 6px;
         }
         
-        .demo-content h1 {
-            font-size: 36px;
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background-color: var(--text-secondary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+            40% { transform: translateY(-5px); opacity: 1; }
+        }
+        
+        /* Welcome message */
+        .welcome-message {
+            text-align: center;
+            padding: 30px 25px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            border-radius: 20px;
             margin-bottom: 20px;
-            color: #222;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
         }
         
-        .demo-content p {
-            font-size: 18px;
+        .welcome-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .welcome-message h2 {
+            color: var(--secondary-color);
             margin-bottom: 15px;
-            color: #555;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .welcome-message p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .capabilities {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .capability {
+            background: rgba(109, 40, 217, 0.2);
+            border: 1px solid rgba(109, 40, 217, 0.3);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .capability i {
+            color: var(--accent-color);
+        }
+        
+        /* Input Area */
+        .input-area {
+            padding: 22px 30px;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+        
+        .message-input-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        .message-input {
+            width: 100%;
+            padding: 18px 24px;
+            background-color: #0f172a;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 16px;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.3s;
+            padding-right: 50px;
+        }
+        
+        .message-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.2);
+        }
+        
+        .message-input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .input-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background-color: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border-color);
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(109, 40, 217, 0.3);
+        }
+        
+        .action-btn i {
+            font-size: 16px;
+        }
+        
+        .action-btn.primary {
+            background: linear-gradient(135deg, var(--primary-color), #5b21b6);
+            border: none;
+        }
+        
+        .send-button {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(109, 40, 217, 0.3);
+            position: absolute;
+            right: 8px;
+            top: 8px;
+        }
+        
+        .send-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(109, 40, 217, 0.5);
+        }
+        
+        .send-button:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        /* Features Panel */
+        .features-panel {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            right: 0;
+            width: 300px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            z-index: 100;
+        }
+        
+        .features-panel.show {
+            display: block;
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .features-panel h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .feature-item:hover {
+            background-color: rgba(109, 40, 217, 0.1);
+        }
+        
+        .feature-item i {
+            color: var(--accent-color);
+            font-size: 18px;
+            width: 24px;
         }
         
         /* Responsive Design */
         @media (max-width: 768px) {
-            .mobile-toggle {
-                display: block;
+            .chat-container {
+                height: 90vh;
+                border-radius: 20px;
             }
             
-            .main-nav {
-                position: fixed;
-                top: 80px;
-                left: -100%;
+            .message {
+                max-width: 90%;
+                padding: 16px;
+            }
+            
+            .input-area {
+                padding: 18px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .message-input-container {
                 width: 100%;
-                height: calc(100vh - 80px);
-                background-color: white;
+            }
+            
+            .message-input {
+                padding: 16px 20px;
+                padding-right: 60px;
+            }
+            
+            .send-button {
+                width: 50px;
+                height: 50px;
+                top: 6px;
+                right: 6px;
+            }
+            
+            .action-buttons {
+                justify-content: center;
+            }
+            
+            .action-btn {
+                padding: 10px 18px;
+                font-size: 13px;
+            }
+            
+            .chat-header {
+                padding: 18px;
+            }
+            
+            .logo-text h1 {
+                font-size: 22px;
+            }
+            
+            .capabilities {
                 flex-direction: column;
                 align-items: center;
-                justify-content: flex-start;
-                padding-top: 40px;
-                transition: left 0.3s ease;
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             }
             
-            .main-nav.active {
-                left: 0;
-            }
-            
-            .main-nav ul {
-                flex-direction: column;
-                width: 100%;
-                text-align: center;
-            }
-            
-            .main-nav ul li {
-                margin: 15px 0;
-            }
-            
-            .social-icons {
-                display: none;
-            }
-            
-            .mobile-social-icons {
-                display: flex;
-                justify-content: center;
-                gap: 15px;
-                margin-top: 30px;
+            .features-panel {
+                width: 90%;
+                right: 5%;
             }
         }
         
-        /* Instructions Section */
-        .instructions {
-            background-color: #fff;
-            border-radius: 8px;
-            padding: 25px;
-            margin: 40px auto;
-            max-width: 1200px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        /* Bengali font support */
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+        
+        .bengali-text {
+            font-family: 'Hind Siliguri', sans-serif;
         }
         
-        .instructions h2 {
-            color: #4a6cf7;
-            margin-bottom: 15px;
-            font-size: 24px;
+        /* Animation for new messages */
+        @keyframes highlight {
+            0% { background-color: rgba(109, 40, 217, 0.2); }
+            100% { background-color: transparent; }
         }
         
-        .instructions ol {
-            margin-left: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .instructions li {
-            margin-bottom: 10px;
-            line-height: 1.6;
-        }
-        
-        .instructions code {
-            background-color: #f1f3f6;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: monospace;
+        .new-message {
+            animation: highlight 1s ease-out;
         }
     </style>
 </head>
 <body>
-    <!-- Portfolio Header -->
-    <header class="portfolio-header">
-        <div class="header-container">
-            <!-- Logo -->
-            <a href="#" class="logo">
-                <div class="logo-icon">
-                    <i class="fas fa-code"></i>
+    <div class="chat-container">
+        <!-- Header Section -->
+        <div class="chat-header">
+            <div class="header-overlay"></div>
+            <div class="logo-container">
+                <div class="logo">TA</div>
+                <div class="logo-text">
+                    <h1>Tasrif AI</h1>
+                    <p>উন্নত বাংলা AI সহযোগী</p>
+                    <div class="ai-info">
+                        <i class="fas fa-brain"></i>
+                        <span>GPT-4 টার্বো মডেল • বাংলা অপ্টিমাইজড</span>
+                    </div>
                 </div>
-                <div class="logo-text">Dev<span>Portfolio</span></div>
-            </a>
-
-            <!-- Navigation Menu -->
-            <nav class="main-nav" id="mainNav">
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Our Services</a></li>
-                    <li><a href="#">Portfolio</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                </ul>
-                
-                <!-- Mobile Social Icons -->
-                <div class="mobile-social-icons">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fab fa-github"></i></a>
-                </div>
-            </nav>
-
-            <!-- Social Media Icons (Desktop) -->
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#"><i class="fab fa-github"></i></a>
             </div>
-
-            <!-- Mobile Menu Toggle -->
-            <div class="mobile-toggle" id="mobileToggle">
-                <i class="fas fa-bars"></i>
+            <div class="status-container">
+                <div class="status">
+                    <div class="status-indicator"></div>
+                    <span>সক্রিয়</span>
+                    <span class="message-count">০</span>
+                </div>
             </div>
         </div>
-    </header>
-
-    <!-- Demo Content -->
-    <section class="demo-content">
-        <h1>Portfolio Header for Blogger</h1>
-        <p>This is a demonstration of a professional portfolio header designed specifically for Blogger.com websites.</p>
-        <p>The header includes a logo, navigation menu, and social media icons with a responsive design that works on all devices.</p>
-        <p>Scroll down to see instructions on how to implement this on your Blogger site.</p>
-    </section>
-
-    <!-- Instructions Section -->
-    <section class="instructions">
-        <h2>How to Add This Header to Your Blogger Site</h2>
-        <ol>
-            <li>Go to your Blogger Dashboard and select your blog</li>
-            <li>Click on "Theme" in the left sidebar</li>
-            <li>Click on the "Edit HTML" button</li>
-            <li>Find the <code>&lt;body&gt;</code> tag in the HTML code</li>
-            <li>Paste this header code right after the opening <code>&lt;body&gt;</code> tag</li>
-            <li>Replace the demo links with your actual page URLs</li>
-            <li>Update the logo text and social media links with your information</li>
-            <li>Click "Save" to apply the changes</li>
-        </ol>
-        <p><strong>Note:</strong> You may need to adjust the CSS if it conflicts with your existing theme styles.</p>
-    </section>
+        
+        <!-- Chat Messages Area -->
+        <div class="chat-area" id="chatArea">
+            <!-- Welcome Message -->
+            <div class="welcome-message animate__animated animate__fadeIn">
+                <h2>স্বাগতম! আমি Tasrif AI</h2>
+                <p class="bengali-text">আমি একটি উন্নত বাংলা AI সহযোগী। গভীর লার্নিং এবং প্রাকৃতিক ভাষা প্রক্রিয়াকরণের মাধ্যমে আমি আপনার যেকোনো প্রশ্নের উত্তর দিতে, সমস্যা সমাধান করতে এবং সৃজনশীল কাজে সহায়তা করতে পারি।</p>
+                <p class="bengali-text">আপনি বাংলা বা ইংরেজি যেকোনো ভাষায় কথা বলতে পারেন। আমি উভয় ভাষাতেই পারদর্শী।</p>
+                
+                <div class="capabilities">
+                    <div class="capability">
+                        <i class="fas fa-language"></i>
+                        <span>বাংলা-ইংরেজি অনুবাদ</span>
+                    </div>
+                    <div class="capability">
+                        <i class="fas fa-code"></i>
+                        <span>প্রোগ্রামিং সহায়তা</span>
+                    </div>
+                    <div class="capability">
+                        <i class="fas fa-book"></i>
+                        <span>শেখা ও গবেষণা</span>
+                    </div>
+                    <div class="capability">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>সৃজনশীল লেখালেখি</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Message Example -->
+            <div class="message ai-message animate__animated animate__fadeInLeft">
+                <div class="message-header">
+                    <i class="fas fa-robot"></i>
+                    <span>Tasrif AI</span>
+                    <span class="message-time" id="currentTime"></span>
+                </div>
+                <p class="bengali-text">আপনাকে স্বাগতম! আমি Tasrif AI, আপনার ডিজিটাল সহযোগী। আমি আপনাকে তথ্য, ধারণা, এবং সমাধান দিতে এখানে আছি। কিভাবে আমি আপনাকে সাহায্য করতে পারি?</p>
+            </div>
+            
+            <!-- User Message Example -->
+            <div class="message user-message animate__animated animate__fadeInRight">
+                <div class="message-header">
+                    <i class="fas fa-user"></i>
+                    <span>আপনি</span>
+                    <span class="message-time" id="userTime"></span>
+                </div>
+                <p class="bengali-text">আপনার বিশেষ দক্ষতাগুলো সম্পর্কে বলুন</p>
+            </div>
+            
+            <!-- AI Response Example -->
+            <div class="message ai-message animate__animated animate__fadeInLeft">
+                <div class="message-header">
+                    <i class="fas fa-robot"></i>
+                    <span>Tasrif AI</span>
+                    <span class="message-time" id="aiTime"></span>
+                </div>
+                <p class="bengali-text">আমার বিশেষ দক্ষতাগুলোর মধ্যে রয়েছে:</p>
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li class="bengali-text">প্রাকৃতিক বাংলা ভাষা প্রক্রিয়াকরণ</li>
+                    <li class="bengali-text">গণিত ও বিজ্ঞান বিষয়ক সমস্যা সমাধান</li>
+                    <li class="bengali-text">কোডিং ও প্রোগ্রামিং সহায়তা</li>
+                    <li class="bengali-text">সৃজনশীল লেখালেখি ও কন্টেন্ট তৈরী</li>
+                    <li class="bengali-text">বাংলা-ইংরেজি দ্বিভাষিক অনুবাদ</li>
+                    <li class="bengali-text">গবেষণা ও তথ্য বিশ্লেষণ</li>
+                </ul>
+            </div>
+            
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Panel -->
+        <div class="features-panel" id="featuresPanel">
+            <h3><i class="fas fa-magic"></i> Tasrif AI বিশেষ বৈশিষ্ট্য</h3>
+            <div class="feature-item">
+                <i class="fas fa-comment-medical"></i>
+                <div>
+                    <div class="bengali-text" style="font-weight: 600;">স্মার্ট কনভার্সেশন</div>
+                    <div class="bengali-text" style="font-size: 13px; color: var(--text-secondary);">প্রসঙ্গ বুঝে কথোপকথন</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-history"></i>
+                <div>
+                    <div class="bengali-text" style="font-weight: 600;">স্মৃতি সংরক্ষণ</div>
+                    <div class="bengali-text" style="font-size: 13px; color: var(--text-secondary);">পূর্ববর্তী আলোচনা মনে রাখা</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-file-code"></i>
+                <div>
+                    <div class="bengali-text" style="font-weight: 600;">কোড জেনারেশন</div>
+                    <div class="bengali-text" style="font-size: 13px; color: var(--text-secondary);">বিভিন্ন ভাষায় কোড লিখুন</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-book-open"></i>
+                <div>
+                    <div class="bengali-text" style="font-weight: 600;">জ্ঞান ভান্ডার</div>
+                    <div class="bengali-text" style="font-size: 13px; color: var(--text-secondary);">বিশাল তথ্য ডাটাবেস</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="message-input-container">
+                <input type="text" class="message-input" id="messageInput" placeholder="আপনার বার্তা লিখুন... (বাংলা বা ইংরেজি)" autofocus>
+                <button class="send-button" id="sendButton">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            
+            <button class="action-btn" id="featuresBtn">
+                <i class="fas fa-star"></i>
+                <span>বৈশিষ্ট্য</span>
+            </button>
+            
+            <button class="action-btn" id="voiceBtn">
+                <i class="fas fa-microphone"></i>
+                <span>কথা বলুন</span>
+            </button>
+        </div>
+        
+        <!-- Quick Action Buttons -->
+        <div class="input-actions">
+            <div class="action-buttons">
+                <button class="action-btn" data-question="একটি বাংলা কবিতা লিখুন">
+                    <i class="fas fa-pen-fancy"></i>
+                    <span>কবিতা লিখুন</span>
+                </button>
+                <button class="action-btn" data-question="পাইথনে একটি ফিবোনাচি সিরিজ প্রোগ্রাম লিখুন">
+                    <i class="fas fa-code"></i>
+                    <span>কোড তৈরি করুন</span>
+                </button>
+                <button class="action-btn" data-question="মহাবিশ্বের উদ্ভব সম্পর্কে বাংলায় ব্যাখ্যা করুন">
+                    <i class="fas fa-globe"></i>
+                    <span>বিশ্লেষণ করুন</span>
+                </button>
+                <button class="action-btn" data-question="আজকের বাংলাদেশের প্রধান সংবাদ কি কি?">
+                    <i class="fas fa-newspaper"></i>
+                    <span>সংবাদ সারাংশ</span>
+                </button>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn" id="clearChatBtn">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>পরিষ্কার করুন</span>
+                </button>
+                <button class="action-btn primary" id="saveChatBtn">
+                    <i class="fas fa-save"></i>
+                    <span>সংরক্ষণ করুন</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script>
-        // Mobile menu functionality
+        // DOM Elements
+        const chatArea = document.getElementById('chatArea');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const clearChatBtn = document.getElementById('clearChatBtn');
+        const saveChatBtn = document.getElementById('saveChatBtn');
+        const featuresBtn = document.getElementById('featuresBtn');
+        const featuresPanel = document.getElementById('featuresPanel');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const actionButtons = document.querySelectorAll('.action-btn[data-question]');
+        const messageCountElement = document.querySelector('.message-count');
+        
+        // Initialize variables
+        let messageCount = 0;
+        let conversationHistory = [];
+        
+        // Initialize chat with current time
         document.addEventListener('DOMContentLoaded', function() {
-            const mobileToggle = document.getElementById('mobileToggle');
-            const mainNav = document.getElementById('mainNav');
+            const currentTime = getCurrentTime();
+            document.getElementById('currentTime').textContent = currentTime;
+            document.getElementById('userTime').textContent = currentTime;
+            document.getElementById('aiTime').textContent = currentTime;
             
-            mobileToggle.addEventListener('click', function() {
-                mainNav.classList.toggle('active');
-                
-                // Change icon
-                const icon = mobileToggle.querySelector('i');
-                if (mainNav.classList.contains('active')) {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-times');
-                } else {
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                }
+            // Add initial messages to history
+            conversationHistory = [
+                { role: 'ai', message: 'আপনাকে স্বাগতম! আমি Tasrif AI, আপনার ডিজিটাল সহযোগী। আমি আপনাকে তথ্য, ধারণা, এবং সমাধান দিতে এখানে আছি। কিভাবে আমি আপনাকে সাহায্য করতে পারি?' },
+                { role: 'user', message: 'আপনার বিশেষ দক্ষতাগুলো সম্পর্কে বলুন' },
+                { role: 'ai', message: 'আমার বিশেষ দক্ষতাগুলোর মধ্যে রয়েছে:\n• প্রাকৃতিক বাংলা ভাষা প্রক্রিয়াকরণ\n• গণিত ও বিজ্ঞান বিষয়ক সমস্যা সমাধান\n• কোডিং ও প্রোগ্রামিং সহায়তা\n• সৃজনশীল লেখালেখি ও কন্টেন্ট তৈরী\n• বাংলা-ইংরেজি দ্বিভাষিক অনুবাদ\n• গবেষণা ও তথ্য বিশ্লেষণ' }
+            ];
+            
+            updateMessageCount();
+            scrollToBottom();
+        });
+        
+        // Function to get current time
+        function getCurrentTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            
+            return `${hours}:${minutes} ${ampm}`;
+        }
+        
+        // Function to add a message to the chat
+        function addMessage(message, isUser = false, isNew = true) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = isUser ? 'message user-message' : 'message ai-message';
+            
+            if (isNew) {
+                messageDiv.classList.add('animate__animated', isUser ? 'animate__fadeInRight' : 'animate__fadeInLeft', 'new-message');
+            }
+            
+            const messageHeader = document.createElement('div');
+            messageHeader.className = 'message-header';
+            
+            const icon = document.createElement('i');
+            icon.className = isUser ? 'fas fa-user' : 'fas fa-robot';
+            
+            const senderName = document.createElement('span');
+            senderName.textContent = isUser ? 'আপনি' : 'Tasrif AI';
+            
+            const messageTime = document.createElement('span');
+            messageTime.className = 'message-time';
+            messageTime.textContent = getCurrentTime();
+            
+            messageHeader.appendChild(icon);
+            messageHeader.appendChild(senderName);
+            messageHeader.appendChild(messageTime);
+            
+            const messageText = document.createElement('p');
+            messageText.className = 'bengali-text';
+            
+            // Format message with line breaks
+            const formattedMessage = message.replace(/\n/g, '<br>');
+            messageText.innerHTML = formattedMessage;
+            
+            messageDiv.appendChild(messageHeader);
+            messageDiv.appendChild(messageText);
+            
+            // Add to chat area
+            chatArea.insertBefore(messageDiv, typingIndicator);
+            
+            // Add to conversation history
+            conversationHistory.push({
+                role: isUser ? 'user' : 'ai',
+                message: message,
+                time: messageTime.textContent
             });
             
-            // Close menu when clicking on a link
-            const navLinks = document.querySelectorAll('.main-nav a');
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mainNav.classList.remove('active');
-                    const icon = mobileToggle.querySelector('i');
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
+            // Update message count
+            if (isUser) {
+                messageCount++;
+                updateMessageCount();
+            }
+            
+            // Scroll to bottom
+            scrollToBottom();
+            
+            // Clear input
+            if (isUser) {
+                messageInput.value = '';
+                messageInput.focus();
+            }
+            
+            return messageDiv;
+        }
+        
+        // Function to update message count
+        function updateMessageCount() {
+            if (messageCountElement) {
+                messageCountElement.textContent = messageCount;
+            }
+        }
+        
+        // Advanced AI response function
+        function getAIResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+            
+            // Define response patterns
+            const responsePatterns = [
+                {
+                    pattern: ['কবিতা', 'poem', 'কবি'],
+                    response: `"বাংলার মাটি, বাংলার জল"<br><br>
+                    বাংলার মাটি, বাংলার জল,<br>
+                    বাংলার বায়ু, বাংলার ফল।<br>
+                    পুষ্পে পুষ্পে ভরা এই দেশ,<br>
+                    প্রাণে প্রাণে জাগে বাংলাদেশ।<br><br>
+                    নদী মাতৃকা এই ধরণী,<br>
+                    সবুজ শ্যামল তার পরণী।<br>
+                    ষড়ঋতুর এই লীলাভূমি,<br>
+                    প্রেমে ও শান্তিতে করি ভূমি।`
+                },
+                {
+                    pattern: ['কোড', 'code', 'প্রোগ্রাম', 'python', 'জাভা'],
+                    response: `# Python এ ফিবোনাচি সিরিজ<br>
+def fibonacci(n):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;sequence = [0, 1]<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;for i in range(2, n):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sequence.append(sequence[i-1] + sequence[i-2])<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;return sequence[:n]<br><br>
+# প্রথম ১০টি ফিবোনাচি সংখ্যা<br>
+print(fibonacci(10))<br><br>
+<em class="bengali-text">এই প্রোগ্রামটি ফিবোনাচি সিরিজ তৈরি করে। আপনি অন্য কোনো প্রোগ্রামিং ভাষায় কোড চাইলে জানান।</em>`
+                },
+                {
+                    pattern: ['সংবাদ', 'news', 'আজকের', 'today'],
+                    response: `আজকের প্রধান সংবাদ সমূহ:<br><br>
+                    <strong>১. প্রযুক্তি খাতে নতুন অগ্রগতি:</strong> বাংলাদেশে AI টেকনোলজির ব্যবহার দ্রুত বাড়ছে।<br>
+                    <strong>২. শিক্ষা ক্ষেত্রে ডিজিটাল রূপান্তর:</strong> অনলাইন শিক্ষা পদ্ধতির সম্প্রসারণ চলছে।<br>
+                    <strong>৩. কৃষি উদ্ভাবন:</strong> স্মার্ট ফার্মিং প্রযুক্তি কৃষকদের মাঝে জনপ্রিয় হচ্ছে।<br>
+                    <strong>৪. স্বাস্থ্য সেবা:</strong টেলিমেডিসিন সেবার সম্প্রসারণে নতুন প্রকল্প।<br><br>
+                    <em class="bengali-text">আপনি নির্দিষ্ট কোনো বিষয়ে সংবাদ জানতে চাইলে বলুন।</em>`
+                },
+                {
+                    pattern: ['ধন্যবাদ', 'thank', 'thanks', 'অনুগ্রহ'],
+                    response: `আপনাকে ধন্যবাদ! আপনার সাথে কথোপকথন করে আমি আনন্দিত।<br><br>
+                    <em class="bengali-text">আমি সর্বদা আপনার সেবায় প্রস্তুত। আরো কোনো প্রশ্ন থাকলে নির্দ্বিধায় জিজ্ঞাসা করুন।</em>`
+                },
+                {
+                    pattern: ['নাম', 'name', 'কে', 'who'],
+                    response: `আমি Tasrif AI, একটি উন্নত বাংলা AI সহযোগী।<br><br>
+                    আমি তৈরি করেছি Tasrif AI টিম, এবং আমার উদ্দেশ্য হলো বাংলা ভাষাভাষী ব্যবহারকারীদের জন্য উন্নত AI সেবা প্রদান করা।<br><br>
+                    <em class="bengali-text">আমি গভীর শিক্ষা (Deep Learning) এবং প্রাকৃতিক ভাষা প্রক্রিয়াকরণ (NLP) প্রযুক্তি ব্যবহার করে কাজ করি।</em>`
+                },
+                {
+                    pattern: ['সহায়তা', 'help', 'সাহায্য', 'কি করতে পার'],
+                    response: `আমি নিম্নলিখিত কাজগুলো করতে পারি:<br><br>
+                    <strong>১. তথ্য ও জ্ঞান:</strong> যেকোনো বিষয়ে তথ্য প্রদান<br>
+                    <strong>২. গণিত সমাধান:</strong> জটিল গণিতের সমস্যা সমাধান<br>
+                    <strong>৩. প্রোগ্রামিং:</strong> বিভিন্ন ভাষায় কোড তৈরি ও ডিবাগিং<br>
+                    <strong>৪. লেখালেখি:</strong> নিবন্ধ, রিপোর্ট, গল্প, কবিতা লেখা<br>
+                    <strong>৫. অনুবাদ:</strong> বাংলা-ইংরেজি এবং অন্যান্য ভাষার মধ্যে অনুবাদ<br>
+                    <strong>৬. পরামর্শ:</strong> বিভিন্ন বিষয়ে পরামর্শ প্রদান<br><br>
+                    <em class="bengali-text">আপনি কী ধরনের সাহায্য চান, তা বিস্তারিত বলুন।</em>`
+                },
+                {
+                    pattern: ['হ্যালো', 'hello', 'হাই', 'hi', 'আসসালামু আলাইকুম'],
+                    response: `আসসালামু আলাইকুম! আপনার সাথে কথা করে আনন্দিত।<br><br>
+                    <em class="bengali-text">আজকে আমি আপনাকে কিভাবে সাহায্য করতে পারি? আপনি বাংলা বা ইংরেজি যেকোনো ভাষায় কথা বলতে পারেন।</em>`
+                }
+            ];
+            
+            // Check for matching pattern
+            for (const pattern of responsePatterns) {
+                if (pattern.pattern.some(p => lowerMessage.includes(p))) {
+                    return pattern.response;
+                }
+            }
+            
+            // Default intelligent response
+            const defaultResponses = [
+                `আপনার প্রশ্নটি খুবই চমৎকার: "${userMessage}"<br><br>
+                আমি এই বিষয়ে বিস্তারিত তথ্য দিচ্ছি। আমার জ্ঞান ভান্ডার অনুযায়ী, এই বিষয়টি নিম্নলিখিত দিকগুলো নিয়ে গঠিত:<br><br>
+                <strong>মূল বিষয়বস্তু:</strong> আপনি যে বিষয়ে জানতে চেয়েছেন তা একটি গুরুত্বপূর্ণ আলোচ্য বিষয়।<br>
+                <strong>প্রাসঙ্গিক তথ্য:</strong> এই বিষয়ে আরো গবেষণা ও অধ্যয়নের প্রয়োজন রয়েছে।<br>
+                <strong>বাস্তব প্রয়োগ:</strong> দৈনন্দিন জীবনে এই জ্ঞানের ব্যবহারিক প্রয়োগ সম্ভব।<br><br>
+                <em class="bengali-text">আপনি এই বিষয়ে আরো নির্দিষ্ট কোনো তথ্য চাইলে জানাতে পারেন।</em>`,
+                
+                `আপনি "${userMessage}" সম্পর্কে জানতে চেয়েছেন।<br><br>
+                আমার বিশ্লেষণ অনুযায়ী, এই বিষয়টি নিম্নলিখিত উপায়ে ব্যাখ্যা করা যেতে পারে:<br><br>
+                ১. <strong>প্রাথমিক ধারণা:</strong> বিষয়টির মূল ধারণা বোঝা জরুরি<br>
+                ২. <strong>বিস্তারিত ব্যাখ্যা:</strong> বিষয়টির বিভিন্ন দিক সম্পর্কে জানা<br>
+                ৩. <strong>উদাহরণ:</strong> ব্যবহারিক উদাহরণের মাধ্যমে বুঝা<br>
+                ৪. <strong>সমস্যা ও সমাধান:</strong> সাধারণ সমস্যা এবং তার সমাধান<br><br>
+                <em class="bengali-text">আমি বিষয়টির উপর একটি বিস্তারিত নিবন্ধ তৈরি করতে পারি, যদি চান।</em>`,
+                
+                `ধন্যবাদ আপনার প্রশ্নের জন্য। "${userMessage}" - এটি একটি খুবই প্রাসঙ্গিক প্রশ্ন।<br><br>
+                <strong>আমার উত্তর:</strong> বর্তমান প্রযুক্তি এবং তথ্যের ভিত্তিতে, এই বিষয়ে আমার বিশ্লেষণ হলো যে এটি একটি গতিশীল ও বিকশিত ক্ষেত্র। AI এবং মেশিন লার্নিং এর অগ্রগতির সাথে সাথে এই বিষয়ে নতুন নতুন তথ্য ও ধারণা যুক্ত হচ্ছে।<br><br>
+                <em class="bengali-text">এই বিষয়ে আপনার কোনো নির্দিষ্ট দিক নিয়ে জানতে চাইলে বলুন, আমি আরো বিশদভাবে ব্যাখ্যা করতে পারি।</em>`
+            ];
+            
+            // Return context-aware response
+            const recentHistory = conversationHistory.slice(-3);
+            const hasTechnicalQuestion = recentHistory.some(msg => 
+                msg.message && (msg.message.includes('কোড') || msg.message.includes('প্রোগ্রাম') || msg.message.includes('টেক'))
+            );
+            
+            if (hasTechnicalQuestion) {
+                return `আপনার পূর্ববর্তী প্রশ্নের প্রসঙ্গে, "${userMessage}" এর উত্তর নিম্নরূপ:<br><br>
+                <strong>প্রযুক্তিগত বিশ্লেষণ:</strong> এই বিষয়টি প্রযুক্তির দৃষ্টিকোণ থেকে বিশ্লেষণ করলে দেখা যায় যে বর্তমান ট্রেন্ড এবং ভবিষ্যৎ সম্ভাবনা উভয়ই রয়েছে।<br><br>
+                <em class="bengali-text">আমি এই বিষয়ে আরো গভীরে যেতে পারি, যদি প্রয়োজন হয়।</em>`;
+            }
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+        
+        // Function to show typing indicator
+        function showTypingIndicator() {
+            typingIndicator.style.display = 'block';
+            scrollToBottom();
+        }
+        
+        // Function to hide typing indicator
+        function hideTypingIndicator() {
+            typingIndicator.style.display = 'none';
+        }
+        
+        // Function to handle sending a message
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            
+            if (message === '') return;
+            
+            // Add user message
+            addMessage(message, true);
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Simulate AI thinking with variable delay (more realistic)
+            const thinkingTime = Math.min(Math.max(message.length * 20, 800), 3000);
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                
+                // Get AI response
+                const aiResponse = getAIResponse(message);
+                
+                // Add AI response
+                addMessage(aiResponse, false);
+            }, thinkingTime);
+        }
+        
+        // Function to scroll to bottom of chat
+        function scrollToBottom() {
+            setTimeout(() => {
+                chatArea.scrollTop = chatArea.scrollHeight;
+            }, 100);
+        }
+        
+        // Toggle features panel
+        featuresBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            featuresPanel.classList.toggle('show');
+        });
+        
+        // Close features panel when clicking outside
+        document.addEventListener('click', function() {
+            featuresPanel.classList.remove('show');
+        });
+        
+        // Voice input simulation
+        voiceBtn.addEventListener('click', function() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                
+                recognition.lang = 'bn-BD';
+                recognition.interimResults = false;
+                
+                recognition.start();
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    messageInput.value = transcript;
+                    
+                    // Auto-send if it sounds like a complete sentence
+                    if (transcript.includes('।') || transcript.includes('?')) {
+                        setTimeout(sendMessage, 500);
+                    }
+                };
+                
+                recognition.onerror = function(event) {
+                    addMessage('কথা শুনতে সমস্যা হচ্ছে। অনুগ্রহ করে টাইপ করুন।', false);
+                };
+            } else {
+                addMessage('আপনার ব্রাউজার ভয়েস ইনপুট সাপোর্ট করে না।', false);
+            }
+        });
+        
+        // Event Listeners
+        sendButton.addEventListener('click', sendMessage);
+        
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Clear chat button
+        clearChatBtn.addEventListener('click', function() {
+            if (confirm('আপনি কি নিশ্চিত যে আপনি সমস্ত চ্যাট ইতিহাস মুছতে চান?')) {
+                // Keep only the welcome message and first example messages
+                const messages = document.querySelectorAll('.message');
+                const welcomeMessage = document.querySelector('.welcome-message');
+                
+                // Clear all messages except welcome message and first examples
+                messages.forEach((message, index) => {
+                    if (index >= 3) {
+                        message.remove();
+                    }
                 });
+                
+                // Reset conversation history but keep initial examples
+                conversationHistory = conversationHistory.slice(0, 3);
+                messageCount = 0;
+                updateMessageCount();
+                
+                // Add a confirmation message
+                setTimeout(() => {
+                    addMessage("চ্যাট ইতিহাস পরিষ্কার করা হয়েছে। আমি আবার আপনার সহযোগিতার জন্য প্রস্তুত!", false);
+                }, 500);
+            }
+        });
+        
+        // Save chat button
+        saveChatBtn.addEventListener('click', function() {
+            const chatContent = conversationHistory.map(msg => 
+                `${msg.role === 'user' ? 'আপনি' : 'Tasrif AI'} (${msg.time || getCurrentTime()}): ${msg.message}`
+            ).join('\n\n');
+            
+            const blob = new Blob([`Tasrif AI চ্যাট সংরক্ষণ\n${new Date().toLocaleString()}\n\n${chatContent}`], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tasrif-ai-chat-${new Date().toISOString().slice(0, 10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            addMessage('চ্যাট সংরক্ষণ করা হয়েছে!', false);
+        });
+        
+        // Quick action buttons
+        actionButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const question = this.getAttribute('data-question');
+                messageInput.value = question;
+                sendMessage();
             });
         });
+        
+        // Add some initial interaction on page load
+        setTimeout(() => {
+            addMessage("উপরের দ্রুত বাটনগুলো ব্যবহার করে দ্রুত কাজ করুন, অথবা নিজের যেকোনো প্রশ্ন টাইপ করুন। আপনি ভয়েস ইনপুটের জন্যও মাইক্রোফোন বাটন ব্যবহার করতে পারেন।", false);
+        }, 3000);
     </script>
 </body>
 </html>
